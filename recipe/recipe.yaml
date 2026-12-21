@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "23.1.0"
+  version: "26.1.0"
 
 package:
   name: pem
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pem/pem-${{ version }}.tar.gz
-  sha256: 06503ff2441a111f853ce4e8b9eb9d5fedb488ebdbf560115d3dd53a1b4afc73
+  sha256: 98aa6b7581b782848a46e6a7429c46e1f30bc232558be43ebdc717b7f0fe18d5
 
 build:
   noarch: python
@@ -34,6 +34,19 @@ tests:
       python_version:
         - ${{ python_min }}
         - '*'
+  - requirements:
+      run:
+        - pytest >=9
+        - certifi
+        - pretend
+        - pyopenssl
+        - twisted
+    files:
+      source:
+        - tests/
+        - pyproject.toml
+    script:
+      - python -m pytest -vv tests
 
 about:
   summary: PEM file parsing in Python.
