@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  version: "26.1.0"
+
+package:
+  name: pem
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pem/pem-${{ version }}.tar.gz
+  sha256: 98aa6b7581b782848a46e6a7429c46e1f30bc232558be43ebdc717b7f0fe18d5
+
+build:
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  number: 0
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - hatch-vcs
+    - hatch-fancy-pypi-readme
+    - pip
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pem
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+  - requirements:
+      run:
+        - pytest >=9
+        - certifi
+        - pretend
+        - pyopenssl
+        - twisted
+    files:
+      source:
+        - tests/
+        - pyproject.toml
+    script:
+      - python -m pytest -vv tests
+
+about:
+  summary: PEM file parsing in Python.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/hynek/pem
+
+extra:
+  recipe-maintainers:
+    - millsks
